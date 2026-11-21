@@ -15,11 +15,11 @@ export const API_URL = import.meta.env.VITE_API_URL || 'https://bawarchi-api.zen
 // Shown before the live plan loads (and in the prerendered HTML). Keep it in
 // step with the backend's default in subscriptionPlan.model.js.
 export const DEFAULT_PLAN = {
-  name: 'Starter',
+  name: 'All-In-One',
   price: 299,
   currency: 'INR',
   billingCycle: 'monthly',
-  description: 'For smaller restaurants',
+  description: 'For Every Restaurants',
   features: [
     'Guest QR ordering',
     'Digital menu with photos',
