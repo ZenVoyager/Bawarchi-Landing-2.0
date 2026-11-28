@@ -156,7 +156,7 @@ export default function Home() {
             <article className="card card--row card--open span-4 m-nolift">
               <span className="step-num">3</span>
               <h3>Take orders on the dashboard</h3>
-              <p>Accept, send to the kitchen and close the bill from one screen.</p>
+              <p>Accept, send to the kitchen and close the bill from one screen..</p>
               <div className="panel" role="img" aria-label="Active orders on the dashboard: Table 4's new order with Accept and Decline, Table 6's dishes being prepared and served">
                 <div className="stage stage--fade-br"><div className="at-corner wide" style={{ '--ax': '24px', '--ay': '32px', '--w': '640px' }}>
                   <Screen name="dash-orders" sizes="640px" />
