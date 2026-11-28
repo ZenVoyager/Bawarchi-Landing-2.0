@@ -6,8 +6,25 @@ import { resolve } from 'node:path';
 // has its own URL, title and share tags, and the build prerenders each one to static HTML.
 // The design kit (the taste-skill system) lives in public/assets and is served as plain files at
 // /assets/...; Vite's own bundles go to /static so the two never mix.
+// The live site serves /features as features.html (see docker/nginx.conf); do the same in
+// `vite` and `vite preview` so the clean links work locally too.
+const PAGES = ['features', 'pricing', 'how-it-works'];
+const cleanUrls = () => {
+  const rewrite = (req, _res, next) => {
+    const [path, query] = req.url.split('?');
+    const page = path.replace(/^\/|\/$/g, '');
+    if (PAGES.includes(page)) req.url = `/${page}.html${query ? `?${query}` : ''}`;
+    next();
+  };
+  return {
+    name: 'clean-urls',
+    configureServer: (server) => { server.middlewares.use(rewrite); },
+    configurePreviewServer: (server) => { server.middlewares.use(rewrite); },
+  };
+};
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), cleanUrls()],
   build: {
     assetsDir: 'static',
     rollupOptions: {

@@ -25,7 +25,7 @@ export default function Home() {
       <section ref={heroRef} className="hero hero--centred" data-enter aria-labelledby="hero-h">
         <div className="wrap"><div className="hero-text">
           <div className="hero__c">
-            <a className="pill" href="/pricing.html"><span>At just <span className='fw-bold'><PlanPrice withPer={false} /></span> <PlanPer /></span><span className="muted">Pricing</span></a>
+            <a className="pill" href="/pricing"><span>At just <span className='fw-bold'><PlanPrice withPer={false} /></span> <PlanPer /></span><span className="muted">Pricing</span></a>
             <h1 id="hero-h">QR ordering software for restaurants</h1>
             <p className="hero__lead">Guests scan the code on their table, order and pay from their phone. Each order reaches your kitchen at once, and tables, stock and sales update on one dashboard.</p>
             <div className="btn-row">
@@ -44,7 +44,7 @@ export default function Home() {
         <div className="wrap">
           <div className="grid">
             <h2 className="span-5" id="orders-h">Every order from every table, in one window</h2>
-            <p className="span-6 start-7">New orders arrive from the table QR, go to the kitchen with one tap and move from preparing to served to paid while you watch. <a className="link" href="/features.html#floor">See order management</a></p>
+            <p className="span-6 start-7">New orders arrive from the table QR, go to the kitchen with one tap and move from preparing to served to paid while you watch. <a className="link" href="/features#floor">See order management</a></p>
           </div>
           <div className="shot-fill fill" role="img" aria-label="Bhawarchi's order management screen: each table's order with its time to prepare, payment and dishes, a new order from Table 4 waiting to be accepted">
             <Screen name="orders" sizes="(max-width: 1279px) 92vw, 1200px" />
@@ -119,7 +119,7 @@ export default function Home() {
                 <li>How long each table has been seated</li>
                 <li>The bill and payment for each table</li>
               </ul>
-              <a className="link" href="/features.html#floor">See table management</a>
+              <a className="link" href="/features#floor">See table management</a>
             </div>
             <div className="frame frame--split span-6 start-7 fill" role="img" aria-label="Bhawarchi's floor view of the ground floor: the kitchen, reception and tables, with Table 1's order open beside it">
               <div className="stage stage--fade-br"><div className="at-rise fit" style={{ '--fit-max': '560px', '--ax': '48px', '--ay': '56px', '--ay-sm': '24px' }}>

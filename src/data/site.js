@@ -30,13 +30,14 @@ export const DEFAULT_PLAN = {
   ],
 };
 
-// Stand-in contact address until the real one exists (the form posts here as a mailto).
-export const CONTACT_MAILTO = 'mailto:hello@bawarchi.com';
+// Where restaurants write to us (the form posts here as a mailto).
+export const CONTACT_EMAIL = 'connect.zenvoyager@gmail.com';
+export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`;
 
 export const NAV = [
-  { key: 'features', label: 'Features', href: '/features.html' },
-  { key: 'ordering', label: 'Ordering', href: '/how-it-works.html' },
-  { key: 'pricing', label: 'Pricing', href: '/pricing.html' },
+  { key: 'features', label: 'Features', href: '/features' },
+  { key: 'ordering', label: 'Ordering', href: '/how-it-works' },
+  { key: 'pricing', label: 'Pricing', href: '/pricing' },
 ];
 
 // The nine features, grouped the way the Features page shows them.

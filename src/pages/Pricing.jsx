@@ -78,7 +78,7 @@ export default function Pricing() {
             <div className="faq__intro span-5 stack-4">
               <h2 id="questions-h">Questions about pricing</h2>
               <p>Something not answered here? Write to us and we will help.</p>
-              <a className="link" href="mailto:hello@bawarchi.com">Email us</a>
+              <a className="link" href={CONTACT_MAILTO}>Email us</a>
               <div className="faq__bill" role="img" aria-label={`A Bawarchi invoice for the ${plan.name}: the ${cycle} price with GST added`}>
                 <Invoice plan={plan.name} price={plan.price} cycle={cycle} />
               </div>

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BRAND, MAIN_ACTION, SIGNUP_HREF, SIGNIN_ACTION, SIGNIN_HREF, NAV, FEATURE_GROUPS } from '../data/site.js';
+import { BRAND, MAIN_ACTION, SIGNUP_HREF, SIGNIN_ACTION, SIGNIN_HREF, NAV, FEATURE_GROUPS, CONTACT_MAILTO } from '../data/site.js';
 import { PlanPrice, PlanName } from './Plan.jsx';
 import { Arrow } from './Arrow.jsx';
 import { Screen } from './Shot.jsx';
@@ -29,7 +29,7 @@ export function Nav({ current, actionHref = SIGNUP_HREF }) {
         <Logo />
         <nav className="nav__links" aria-label="Main">
           <div className="nav__item">
-            <a className="nav__link" href="/features.html" aria-current={current === 'features' ? 'page' : undefined}>
+            <a className="nav__link" href="/features" aria-current={current === 'features' ? 'page' : undefined}>
               Features <Chev />
             </a>
             <div className="nav__menu">
@@ -38,14 +38,14 @@ export function Nav({ current, actionHref = SIGNUP_HREF }) {
                   <div className="menu-col span-3" key={g.id}>
                     <p className="t-label">{g.label}</p>
                     {g.items.map((it) => (
-                      <a href={`/features.html#${g.id}`} key={it.name}>
+                      <a href={`/features#${g.id}`} key={it.name}>
                         {it.name}
                         <span>{it.line}</span>
                       </a>
                     ))}
                   </div>
                 ))}
-                <a className="menu-card span-3" href="/pricing.html#plans">
+                <a className="menu-card span-3" href="/pricing#plans">
                   <div className="panel menu-card__panel">
                     <div className="stage stage--fade-br">
                       <div className="at-corner wide" style={{ '--ax': '24px', '--ay': '20px', '--w': '440px' }}>
@@ -100,31 +100,31 @@ export function Closing({ heading = 'Put your menu on every table', line, action
             <div className="span-2 footer__col">
               <h3>Features</h3>
               <ul>
-                <li><a href="/features.html#guests">For guests</a></li>
-                <li><a href="/features.html#floor">For the floor</a></li>
-                <li><a href="/features.html#office">For the office</a></li>
+                <li><a href="/features#guests">For guests</a></li>
+                <li><a href="/features#floor">For the floor</a></li>
+                <li><a href="/features#office">For the office</a></li>
               </ul>
             </div>
             <div className="span-2 footer__col">
               <h3>Ordering</h3>
               <ul>
-                <li><a href="/how-it-works.html#steps">The six steps</a></li>
-                <li><a href="/how-it-works.html#signup">Signup form</a></li>
+                <li><a href="/how-it-works#steps">The six steps</a></li>
+                <li><a href="/how-it-works#signup">Signup form</a></li>
               </ul>
             </div>
             <div className="span-2 footer__col">
               <h3>Pricing</h3>
               <ul>
-                <li><a href="/pricing.html#plans">Plans</a></li>
-                <li><a href="/pricing.html#compare">Plan comparison</a></li>
-                <li><a href="/pricing.html#questions">Questions</a></li>
+                <li><a href="/pricing#plans">Plans</a></li>
+                <li><a href="/pricing#compare">Plan comparison</a></li>
+                <li><a href="/pricing#questions">Questions</a></li>
               </ul>
             </div>
             <div className="span-2 footer__col">
               <h3>Company</h3>
               <ul>
                 <li><a href="/">Home</a></li>
-                <li><a href="mailto:hello@bawarchi.example">Email us</a></li>
+                <li><a href={CONTACT_MAILTO}>Email us</a></li>
               </ul>
             </div>
           </div>
