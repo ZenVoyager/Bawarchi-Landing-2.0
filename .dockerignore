@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-ssr
+.git
+.github
+*.log
+npm-debug.log*
+shots
+UI Designs Screenshots
+.agents
+.taste-skill
