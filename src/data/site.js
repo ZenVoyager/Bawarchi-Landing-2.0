@@ -4,11 +4,11 @@ export const BRAND = 'Bawarchi';
 
 // The main action: the same words in the nav, every hero, the close and the signup form.
 export const MAIN_ACTION = 'Sign up your restaurant';
-export const SIGNUP_HREF = 'https://admin.mybawarchi.com/signup';
+export const SIGNUP_HREF = 'https://partner.mybawarchi.com/signup';
 
 // For restaurants that already have an account: the admin app's login page (the nav's second button).
 export const SIGNIN_ACTION = 'Sign in';
-export const SIGNIN_HREF = 'https://admin.mybawarchi.com/login';
+export const SIGNIN_HREF = 'https://partner.mybawarchi.com/login';
 
 export const API_URL = import.meta.env.VITE_API_URL || 'https://bawarchi-api.zenvoyager.in/api/v1';
 
