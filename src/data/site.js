@@ -10,7 +10,7 @@ export const SIGNUP_HREF = 'https://partner.mybawarchi.com/signup';
 export const SIGNIN_ACTION = 'Sign in';
 export const SIGNIN_HREF = 'https://partner.mybawarchi.com/login';
 
-export const API_URL = import.meta.env.VITE_API_URL || 'https://bawarchi-api.zenvoyager.in/api/v1';
+export const API_URL = import.meta.env.VITE_API_URL || 'https://api.mybawarchi.com/api/v1';
 
 // Shown before the live plan loads (and in the prerendered HTML). Keep it in
 // step with the backend's default in subscriptionPlan.model.js.
