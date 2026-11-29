@@ -126,6 +126,9 @@ export function Closing({ heading = 'Put your menu on every table', line, action
               <ul>
                 <li><a href="/">Home</a></li>
                 <li><a href={CONTACT_MAILTO}>Email us</a></li>
+                <li><a href="/terms">Terms</a></li>
+                <li><a href="/privacy">Privacy</a></li>
+                <li><a href="/refund-policy">Refunds</a></li>
               </ul>
             </div>
           </div>

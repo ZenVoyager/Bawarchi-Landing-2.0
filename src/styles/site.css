@@ -382,3 +382,31 @@ footer.closing .closing__cta > .close__word { margin-top: 0; font-size: calc(100
   footer.closing .closing__links { gap: var(--s-6); }
   footer.closing .closing__links > .grid { row-gap: var(--s-6); }
 }
+
+/* ---------- the legal pages (src/pages/Legal.jsx): contents beside a readable column ---------- */
+/* the kit sizes every section to one screen; a legal text runs many screens, so it grows with its text */
+main > section.legal { height: auto; min-height: 100svh; }
+.legal__head { max-width: 760px; display: grid; gap: var(--s-4); margin-bottom: var(--s-8); }
+.legal__head h1 { font-size: var(--t-h2); }
+.legal__date { font-size: var(--t-small); color: var(--muted); }
+.legal__toc { align-self: start; font-size: var(--t-small); }
+.legal__toc ol { list-style: none; margin: 0; padding: 0 0 var(--s-5); display: grid; gap: var(--s-2); border-bottom: 1px solid var(--line); }
+.legal__toc a { color: var(--muted); text-decoration: none; }
+.legal__toc a:hover, .legal__toc a:focus-visible { color: var(--ink); text-decoration: underline; }
+.legal__also { display: grid; gap: var(--s-2); margin-top: var(--s-5); }
+.legal__also a { color: var(--ink); }
+.legal__text { max-width: 68ch; }
+.legal__text section { scroll-margin-top: calc(var(--nav-h) + var(--s-5)); }
+.legal__text section + section { margin-top: var(--s-7); }
+.legal__text h2 { font-size: var(--t-h3); margin-bottom: var(--s-4); }
+.legal__text p, .legal__text li { line-height: 1.65; }
+.legal__text p + p, .legal__text p + ul, .legal__text ul + p { margin-top: var(--s-4); }
+.legal__text ul { padding-left: 1.2em; display: grid; gap: var(--s-2); }
+.legal__text li::marker { color: var(--accent); }
+.legal__sign { margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line); font-size: var(--t-small); color: var(--muted); }
+@media (min-width: 1024px) {
+  .legal__toc { position: sticky; top: calc(var(--nav-h) + var(--s-5)); }
+}
+@media (max-width: 1023px) {
+  .legal__toc { margin-bottom: var(--s-7); }
+}

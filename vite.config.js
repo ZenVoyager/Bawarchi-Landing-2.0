@@ -2,13 +2,13 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
 
-// Four real pages (no client-side router): each HTML file is its own React entry, so every page
+// Seven real pages (no client-side router): each HTML file is its own React entry, so every page
 // has its own URL, title and share tags, and the build prerenders each one to static HTML.
 // The design kit (the taste-skill system) lives in public/assets and is served as plain files at
 // /assets/...; Vite's own bundles go to /static so the two never mix.
 // The live site serves /features as features.html (see docker/nginx.conf); do the same in
 // `vite` and `vite preview` so the clean links work locally too.
-const PAGES = ['features', 'pricing', 'how-it-works'];
+const PAGES = ['features', 'pricing', 'how-it-works', 'terms', 'privacy', 'refund-policy'];
 const cleanUrls = () => {
   const rewrite = (req, _res, next) => {
     const [path, query] = req.url.split('?');
@@ -33,6 +33,9 @@ export default defineConfig({
         features: resolve(__dirname, 'features.html'),
         pricing: resolve(__dirname, 'pricing.html'),
         howItWorks: resolve(__dirname, 'how-it-works.html'),
+        terms: resolve(__dirname, 'terms.html'),
+        privacy: resolve(__dirname, 'privacy.html'),
+        refunds: resolve(__dirname, 'refund-policy.html'),
       },
     },
   },
