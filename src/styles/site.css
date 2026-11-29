@@ -410,3 +410,10 @@ main > section.legal { height: auto; min-height: 100svh; }
 @media (max-width: 1023px) {
   .legal__toc { margin-bottom: var(--s-7); }
 }
+
+/* ---------- Contact Us (src/components/ContactForm.jsx) ---------- */
+/* taller than the one-screen sections the kit draws, so it grows with the form */
+main > section.contact { height: auto; min-height: 100svh; }
+.contact .form > :is(.contact__message, .btn-row, .form__status) { grid-column: 1 / -1; }
+/* the bot trap: kept out of sight and out of reach, not display:none (some bots skip those) */
+.contact__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

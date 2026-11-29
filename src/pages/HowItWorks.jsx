@@ -1,6 +1,6 @@
 import { Page } from '../components/Shell.jsx';
 import { MAIN_ACTION, SIGNUP_HREF } from '../data/site.js';
-import { PlanPrice, PlanName } from '../components/Plan.jsx';
+import ContactForm from '../components/ContactForm.jsx';
 import { cloneElement, useRef } from 'react';
 import { Screen, PhoneShot } from '../components/Shot.jsx';
 import { useStepsScroll } from '../components/useStepsScroll.js';
@@ -8,9 +8,9 @@ import { useStepsScroll } from '../components/useStepsScroll.js';
 /*
   type: software
   deal: hero collage; nav, close, footer, rhythm, buttons and mark as the site
-  moment: iris-opens on #signup (the dark band: the form on the inverse ground)
-  sections: hero · steps (six steps in one row, scrolled sideways) · signup (booking-form) · close
-  The form posts to a mailto on .example until a real form address exists (data-endpoint).
+  moment: iris-opens on #signup (the dark band: the Contact Us form on the inverse ground)
+  sections: hero · steps (six steps in one row, scrolled sideways) · contact (ContactForm) · close
+  The form posts to the API (/contact); messages show in the master admin.
 */
 
 // Each step's picture is the guest's own phone screen. fit: the picture's widest size in its card.
@@ -27,15 +27,15 @@ export default function HowItWorks() {
   const stepsRef = useRef(null);
   useStepsScroll(stepsRef);
   return (
-    <Page current="ordering" actionHref="#signup">
+    <Page current="ordering">
       {/* hero: collage (the product cut by its frame, one result card that loops) */}
       <section className="hero hero--collage hero--text-mid" data-enter aria-labelledby="hero-h">
         <div className="wrap"><div className="hero-text grid hero__grid">
           <div className="hero__text span-5">
             <h1 id="hero-h">How QR ordering works at your tables</h1>
-            <p className="hero__lead">A guest goes from sitting down to a paid bill in 6 steps, all on their own phone. Then sign up your restaurant with the form at the end of this page.</p>
+            <p className="hero__lead">A guest goes from sitting down to a paid bill in 6 steps, all on their own phone. Then sign up your restaurant, or write to us with the form at the end of this page.</p>
             <div className="btn-row">
-              <a className="btn btn--primary" href="#signup">{MAIN_ACTION}</a>
+              <a className="btn btn--primary" href={SIGNUP_HREF}>{MAIN_ACTION}</a>
               <a className="btn btn--secondary" href="#steps">See the six steps</a>
             </div>
           </div>
@@ -69,44 +69,8 @@ export default function HowItWorks() {
         </div>
       </section>
 
-      {/* booking-form: the signup, on the dark band, with the dealt iris-opens moment */}
-      <section className="section ground-inverse" id="signup" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="signup-h">
-        <div className="wrap">
-          <div className="grid">
-            <div className="span-5 stack-5">
-              <h2 id="signup-h">Sign up your restaurant</h2>
-              <p className="t-lead">Tell us about your restaurant. We reply within one working day to set up your menu and table codes.</p>
-              <ul className="plain-facts">
-                <li><PlanName />, <PlanPrice /></li>
-                <li>Every feature included</li>
-                <li><a className="link" href={SIGNUP_HREF}>Or create your account yourself now</a></li>
-              </ul>
-            </div>
-            <div className="span-6 start-7 signup-panel">
-              <form className="form" action="mailto:hello@bhawarchi.example" method="post" encType="text/plain" data-endpoint="" data-sent="Your restaurant signup is in. We reply within one working day." noValidate>
-                <div className="field"><label htmlFor="f-rest">Restaurant name</label>
-                  <input id="f-rest" name="restaurant" type="text" autoComplete="organization" required aria-describedby="f-rest-err" />
-                  <p className="field__error" id="f-rest-err" hidden>Write your restaurant’s name.</p></div>
-                <div className="field"><label htmlFor="f-name">Owner or contact person</label>
-                  <input id="f-name" name="contact" type="text" autoComplete="name" required aria-describedby="f-name-err" />
-                  <p className="field__error" id="f-name-err" hidden>Write the name of the person we should talk to.</p></div>
-                <div className="field"><label htmlFor="f-email">Email</label>
-                  <input id="f-email" name="email" type="email" autoComplete="email" inputMode="email" required aria-describedby="f-email-err" />
-                  <p className="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
-                <div className="field"><label htmlFor="f-phone">Phone</label>
-                  <input id="f-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" required aria-describedby="f-phone-err" />
-                  <p className="field__error" id="f-phone-err" hidden>Write a phone number we can call, with the area code.</p></div>
-                <div className="field"><label htmlFor="f-city">Restaurant location</label>
-                  <input id="f-city" name="location" type="text" autoComplete="address-level2" required aria-describedby="f-city-err" />
-                  <p className="field__error" id="f-city-err" hidden>Write the city or area your restaurant is in.</p></div>
-                <div className="btn-row"><button className="btn btn--primary" type="submit">{MAIN_ACTION}</button></div>
-                <p className="form__status" role="status" data-form-status></p>
-                <p className="t-small muted">We reply within one working day.</p>
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Contact Us: the form on the dark band, with the dealt iris-opens moment */}
+      <ContactForm id="signup" heading="Contact us" page="/how-it-works" moment />
     </Page>
   );
 }

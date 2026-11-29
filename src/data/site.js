@@ -38,6 +38,7 @@ export const NAV = [
   { key: 'features', label: 'Features', href: '/features' },
   { key: 'ordering', label: 'Ordering', href: '/how-it-works' },
   { key: 'pricing', label: 'Pricing', href: '/pricing' },
+  { key: 'contact', label: 'Contact', href: '/contact' },
 ];
 
 // The nine features, grouped the way the Features page shows them.

@@ -110,7 +110,7 @@ export function Closing({ heading = 'Put your menu on every table', line, action
               <h3>Ordering</h3>
               <ul>
                 <li><a href="/how-it-works#steps">The six steps</a></li>
-                <li><a href="/how-it-works#signup">Signup form</a></li>
+                <li><a href="/contact">Contact us</a></li>
               </ul>
             </div>
             <div className="span-2 footer__col">
@@ -125,6 +125,7 @@ export function Closing({ heading = 'Put your menu on every table', line, action
               <h3>Company</h3>
               <ul>
                 <li><a href="/">Home</a></li>
+                <li><a href="/contact">Contact us</a></li>
                 <li><a href={CONTACT_MAILTO}>Email us</a></li>
                 <li><a href="/terms">Terms</a></li>
                 <li><a href="/privacy">Privacy</a></li>
