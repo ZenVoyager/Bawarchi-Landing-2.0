@@ -14,7 +14,8 @@ export function Logo() {
   return (
     <a className="nav__logo" href="/">
       {/* <span className="mark mark--initial" aria-hidden="true">B</span> */}
-      Project <b>Bawarchi<span>.</span></b>
+      {/* One span, so the nav's flex gap doesn't split "My" from "Bawarchi". */}
+      <span>My<b>Bawarchi<span>.</span></b></span>
     </a>
   );
 }
