@@ -417,3 +417,9 @@ main > section.contact { height: auto; min-height: 100svh; }
 .contact .form > :is(.contact__message, .btn-row, .form__status) { grid-column: 1 / -1; }
 /* the bot trap: kept out of sight and out of reach, not display:none (some bots skip those) */
 .contact__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* phones: the sticky Sign up bar covers the last 64px of the screen, and the kit's footer padding (32px) doesn't
+   count it, so the copyright line and the social icons ended up under the bar; pad the footer for the bar */
+@media (max-width: 639px) { html footer.closing { padding-bottom: calc(var(--s-6) + var(--bar, 0px)); } }
+/* a phone rule in the kit turns footer links into left-aligned flex rows; keep each social icon centred in its circle */
+.footer__legal .socials a { justify-content: center; }

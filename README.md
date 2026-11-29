@@ -32,8 +32,8 @@ You can deploy `dist/` to any static host (Netlify, Vercel, Cloudflare Pages). I
 
 ## Still to connect before launch
 
-1. **Signup form:** it currently opens a `mailto:hello@bhawarchi.example` email. Put your form endpoint in the form's `data-endpoint` attribute in `src/pages/HowItWorks.jsx`, either your own API or a service like Formspree. The kit's script will then post to it and show the confirmation.
-2. **Email addresses:** `hello@bhawarchi.example` and `sales@bhawarchi.example` are stand-ins. Search the project for `.example` to find every one.
+1. **Contact form:** `src/components/ContactForm.jsx` (on `/contact` and at the end of How it works) posts to the API at `/api/v1/contact`; messages show in the master admin under Messages.
+2. **Email and social links:** the contact email and the Instagram/YouTube links live in `src/data/site.js` (`CONTACT_EMAIL`, `SOCIALS`); the schema in each page head repeats them.
 3. **Domain:** once it's live, add `<link rel="canonical">` to each HTML head (there's a comment where it goes).
 4. **Real prices** in `src/data/site.js`, and the final split of features between plans.
 5. **Privacy and Terms pages** if you need them (left out for now to keep the site at four pages).

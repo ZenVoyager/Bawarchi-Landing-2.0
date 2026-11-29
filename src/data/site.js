@@ -31,8 +31,16 @@ export const DEFAULT_PLAN = {
 };
 
 // Where restaurants write to us (the form posts here as a mailto).
-export const CONTACT_EMAIL = 'connect.zenvoyager@gmail.com';
+export const CONTACT_EMAIL = 'mybawarchi@zenvoyager.in';
 export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`;
+// MyBawarchi on social media (the footer icons and the schema's sameAs).
+export const SOCIALS = [
+  { key: 'instagram', label: 'MyBawarchi on Instagram', href: 'https://www.instagram.com/my_bawarchi/' },
+  { key: 'youtube', label: 'MyBawarchi videos on YouTube', href: 'https://www.youtube.com/playlist?list=PLRmSgb7_00lY' },
+];
+export const YOUTUBE_CHANNEL = 'https://www.youtube.com/@ZenVoyager-official';
+export const DEMO_VIDEO_URL = 'https://www.youtube.com/watch?v=y3Q02vHyTfc';
+
 
 export const NAV = [
   { key: 'features', label: 'Features', href: '/features' },
