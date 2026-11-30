@@ -10,11 +10,34 @@ import { usePlan, formatPrice, perLabel } from '../components/Plan.jsx';
   live plan from the API after load.
 */
 
+// The pricing questions. One list feeds both the page and the FAQPage
+// schema Google reads, so the two can never say different things.
+const pricingFaq = ({ planName, price, per }) => [
+  { q: 'Is GST included in the price?', a: 'No. GST is added to each invoice.' },
+  { q: 'Are there other plans?', a: `No. Every restaurant gets ${planName} with every feature, so there is nothing to compare or upgrade later.` },
+  { q: 'I run several outlets. What do I pay?', a: `${price} ${per} for each outlet. Email us and we will set them up together.` },
+  { q: 'How do I start?', a: "Create your account, add your restaurant's details, pay for the plan, and you land on your dashboard ready to add your menu." },
+  { q: 'Do my guests need to download an app?', a: 'No. Guests scan the QR code on their table with their phone camera, and the menu opens in their browser. There is nothing to install.' },
+  { q: 'What do I need to get started?', a: 'A phone, tablet or laptop with internet to run your dashboard, and a printer, or a print shop, for the QR codes you put on your tables.' },
+  { q: 'How do I pay for the plan?', a: 'Online through PhonePe, by UPI, card or net banking. You pay when you sign up, and renew from the Profile page in your dashboard.' },
+];
+
+const faqSchema = (faq) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+});
+
 export default function Pricing() {
   const plan = usePlan();
   const price = formatPrice(plan);
   const per = perLabel(plan);
   const cycle = plan.billingCycle === 'monthly' ? 'monthly' : 'yearly';
+  const faq = pricingFaq({ planName: plan.name, price, per });
 
   return (
     <Page current="pricing">
@@ -84,23 +107,15 @@ export default function Pricing() {
               </div>
             </div>
             <div className="faq span-6 start-7">
-              <div className="faq__item">
-                <h3>Is GST included in the price?</h3>
-                <p>No. GST is added to each invoice.</p>
-              </div>
-              <div className="faq__item">
-                <h3>Are there other plans?</h3>
-                <p>No. Every restaurant gets {plan.name} with every feature, so there is nothing to compare or upgrade later.</p>
-              </div>
-              <div className="faq__item">
-                <h3>I run several outlets. What do I pay?</h3>
-                <p>{price} {per} for each outlet. Email us and we will set them up together.</p>
-              </div>
-              <div className="faq__item">
-                <h3>How do I start?</h3>
-                <p>Create your account, add your restaurant's details, and you land on your dashboard ready to add your menu.</p>
-              </div>
+              {faq.map(({ q, a }) => (
+                <div className="faq__item" key={q}>
+                  <h3>{q}</h3>
+                  <p>{a}</p>
+                </div>
+              ))}
             </div>
+            {/* Google reads these questions as an FAQ (rendered into the prerendered HTML) */}
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faq)) }} />
           </div>
         </div>
       </section>
