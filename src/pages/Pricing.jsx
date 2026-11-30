@@ -30,7 +30,7 @@ export default function Pricing() {
             </div>
           </div>
           <div className="hero__media hero__media--ui span-6 start-7">
-            <Screen alt="Bawarchi's dashboard: today's orders and revenue, the daily goal, stock running low, six months of revenue and the active orders" name="dashboard-full" eager sizes="(max-width: 1023px) 92vw, 640px" />
+            <Screen alt="MyBawarchi's dashboard: today's orders and revenue, the daily goal, stock running low, six months of revenue and the active orders" name="dashboard-full" eager sizes="(max-width: 1023px) 92vw, 640px" />
           </div>
         </div></div>
       </section>
@@ -55,7 +55,7 @@ export default function Pricing() {
               </p>
               <p className="plan-x__terms">Billed {cycle} for each outlet. GST is added to each invoice.</p>
               <a className="btn btn--primary" href={SIGNUP_HREF}>{MAIN_ACTION}</a>
-              <p className="plan-x__signin">Already use Bawarchi? <a className="link" href={SIGNIN_HREF}>{SIGNIN_ACTION}</a></p>
+              <p className="plan-x__signin">Already use MyBawarchi? <a className="link" href={SIGNIN_HREF}>{SIGNIN_ACTION}</a></p>
             </div>
             <div className="plan-x__list">
               <div className="plan-x__head">
@@ -79,7 +79,7 @@ export default function Pricing() {
               <h2 id="questions-h">Questions about pricing</h2>
               <p>Something not answered here? Write to us and we will help.</p>
               <a className="link" href={CONTACT_MAILTO}>Email us</a>
-              <div className="faq__bill" role="img" aria-label={`A Bawarchi invoice for the ${plan.name}: the ${cycle} price with GST added`}>
+              <div className="faq__bill" role="img" aria-label={`A MyBawarchi invoice for the ${plan.name}: the ${cycle} price with GST added`}>
                 <Invoice plan={plan.name} price={plan.price} cycle={cycle} />
               </div>
             </div>

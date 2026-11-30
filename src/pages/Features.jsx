@@ -23,7 +23,7 @@ export default function Features() {
           </div>
           <div className="ly-collage span-6 start-4">
             <div className="ly-collage__set is-on">
-              <div className="ly-piece ly-piece--bare" style={{ left: '8%', top: '2%', width: '39%' }}><PhoneShot alt="Bawarchi's screens: the guest's phone menu beside their order; then the stock and the revenue chart; then a coupon at checkout and the guest's profile" name="ph-home" className="bw-phone--fluid" sizes="240px" /></div>
+              <div className="ly-piece ly-piece--bare" style={{ left: '8%', top: '2%', width: '39%' }}><PhoneShot alt="MyBawarchi's screens: the guest's phone menu beside their order; then the stock and the revenue chart; then a coupon at checkout and the guest's profile" name="ph-home" className="bw-phone--fluid" sizes="240px" /></div>
               <div className="ly-piece ly-piece--bare" style={{ left: '53%', top: '10%', width: '39%' }}><PhoneShot name="ph-order" className="bw-phone--fluid" sizes="240px" alt="The guest's order on their phone: three dishes with their prices and quantities, and the total of ₹260" /></div>
             </div>
             <div className="ly-collage__set" aria-hidden="true">

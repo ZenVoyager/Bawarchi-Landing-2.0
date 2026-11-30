@@ -39,7 +39,7 @@ export function DemoButton() {
         <svg className="btn__play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 1.6v8.8L10.4 6z" /></svg>
         Watch the demo
       </button>
-      <dialog ref={dlg} className="demo" aria-label="Bawarchi demo video, 53 seconds"
+      <dialog ref={dlg} className="demo" aria-label="MyBawarchi demo video, 53 seconds"
         onClose={() => vid.current.pause()}
         onClick={(e) => { if (e.target === dlg.current) close(); }}>
         <div className="demo__frame">

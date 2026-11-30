@@ -41,7 +41,7 @@ export default function HowItWorks() {
           </div>
           <div className="hero__art span-6 start-7">
             <div className="ly-piece ly-piece--main">
-              <Screen alt="Bawarchi's order management screen with each table's order, and the guest's phone showing their order being prepared, 5 minutes left" name="orders" eager sizes="(max-width: 1023px) 92vw, 760px" />
+              <Screen alt="MyBawarchi's order management screen with each table's order, and the guest's phone showing their order being prepared, 5 minutes left" name="orders" eager sizes="(max-width: 1023px) 92vw, 760px" />
             </div>
             <div className="ly-piece ly-piece--note ly-piece--phone">
               <PhoneShot name="ph-preparing" className="bw-phone--fluid" sizes="200px" alt="The guest's phone: their order being prepared, 5 minutes left" />

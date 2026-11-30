@@ -56,7 +56,7 @@ export default function Home() {
       <section className="section" id="features" aria-labelledby="features-h">
         <div className="wrap">
           <div className="section-head">
-            <h2 id="features-h">What Bawarchi runs for you. <span className="muted">Menus, stock and sales sit beside the orders.</span></h2>
+            <h2 id="features-h">What MyBawarchi runs for you. <span className="muted">Menus, stock and sales sit beside the orders.</span></h2>
           </div>
           <div className="grid">
             <article className="card card--row card--open span-6 m-nolift">

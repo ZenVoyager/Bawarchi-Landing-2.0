@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { API_URL, DEFAULT_PLAN } from '../data/site.js';
 
-// Bawarchi sells one plan; the master admin edits it in the admin panel.
+// MyBawarchi sells one plan; the master admin edits it in the admin panel.
 // Pages prerender with DEFAULT_PLAN, then swap in the live plan after load.
 let request;
 const loadPlan = () => {
