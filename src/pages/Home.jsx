@@ -16,6 +16,15 @@ import { DemoButton } from '../components/DemoVideo.jsx';
         ground, data-ground="sand")
   moment: word-highlight in #why (its own one-screen statement section)
 */
+const ALSO = [
+  { t: 'Kitchen display on any screen', p: 'Orders appear on a kitchen TV or tablet by themselves, split by station.', href: '/kitchen-display-system', link: 'Kitchen display' },
+  { t: 'Billing with GST', p: 'GST on every bill, cash, UPI or card, and a printed receipt.', href: '/restaurant-billing-software', link: 'Billing software' },
+  { t: 'Staff logins and roles', p: 'Waiters see only what you allow, and you see every order they took.', href: '/restaurant-staff-management', link: 'Staff management' },
+  { t: 'Parcels and token numbers', p: 'Takeaway and counter orders with a token, and an optional packing charge.', href: '/cafe-software', link: 'Cafes and counters' },
+  { t: 'QR posters to print', p: 'A poster for every table in six colours, or the code on your own design.', href: '/qr-code-menu', link: 'QR code menu' },
+  { t: 'Offers at checkout', p: 'Coupons show in the guest’s cart, with a welcome offer for first-time guests.', href: '/features#guests', link: 'Coupons' },
+];
+
 export default function Home() {
   const heroRef = useRef(null);
   useHeroScrub(heroRef);
@@ -95,6 +104,24 @@ export default function Home() {
                 </div></div>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      {/* also in the plan: the newer parts, each linking to its own page */}
+      <section className="section solution" id="also" aria-labelledby="also-h">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="also-h">Also in every plan. <span className="muted">The kitchen, the counter and your staff.</span></h2>
+          </div>
+          <div className="grid solution__cards">
+            {ALSO.map((a) => (
+              <article className="card span-4" key={a.t}>
+                <h3>{a.t}</h3>
+                <p>{a.p}</p>
+                <a className="link" href={a.href}>{a.link}</a>
+              </article>
+            ))}
           </div>
         </div>
       </section>

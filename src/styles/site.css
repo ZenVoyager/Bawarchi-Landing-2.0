@@ -423,3 +423,30 @@ main > section.contact { height: auto; min-height: 100svh; }
 @media (max-width: 639px) { html footer.closing { padding-bottom: calc(var(--s-6) + var(--bar, 0px)); } }
 /* a phone rule in the kit turns footer links into left-aligned flex rows; keep each social icon centred in its circle */
 .footer__legal .socials a { justify-content: center; }
+
+/* ---------- Search pages: QR code menu, billing, kitchen display, inventory (src/pages/Solution.jsx) ---------- */
+/* these sections hold more text than the kit's one-screen sections, so they grow with it */
+main > section.solution { height: auto; min-height: 0; }
+main > section.solution.hero { min-height: 0; }
+.crumbs { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-4); font-size: var(--t-small); color: var(--muted); }
+.crumbs a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.crumbs a:hover { color: var(--ink); }
+.solution__cards { row-gap: var(--gutter); }
+.solution__cards .card { gap: var(--s-3); }
+.solution__steps { display: grid; gap: var(--s-6); counter-reset: none; }
+.solution__steps li { display: grid; grid-template-columns: 44px 1fr; gap: var(--s-4); align-items: start; }
+.solution__steps h3 { font: 500 var(--t-lead)/1.35 var(--font-text); margin-bottom: var(--s-2); }
+.solution__steps p { color: var(--muted); max-width: 52ch; }
+.solution__num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-ink, #fff); font: 600 var(--t-body)/1 var(--font-text); }
+.solution__phone { margin-top: var(--s-7); width: 240px; max-width: 70%; }
+.solution__more { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); font-size: var(--t-lead); }
+@media (max-width: 1023px) {
+  .solution__cards .card { grid-column: span 12; }
+  .solution__steps { margin-top: var(--s-6); }
+  .solution__phone { display: none; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .solution__cards .card { grid-column: span 6; }
+}
+/* a text card's link sits under its words (Home "Also in every plan", Features "The kitchen, the counter and your team") */
+.solution__cards .card > .link { margin-top: auto; padding-top: var(--s-3); justify-self: start; align-self: start; }

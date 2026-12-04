@@ -5,9 +5,19 @@ The marketing site for Bhawarchi, the restaurant management and QR ordering soft
 | Page | File | What it holds |
 |---|---|---|
 | Home | `index.html` → `src/pages/Home.jsx` | Hero with the live orders window, the order screen, four features, the floor view and the 3 setup steps |
-| Features | `features.html` → `src/pages/Features.jsx` | All nine features in three groups: guests, floor and office |
+| Features | `features.html` → `src/pages/Features.jsx` | All twelve features in three groups (guests, floor and office), and cards for the kitchen display, billing, parcels, staff roles and the activity log |
 | Pricing | `pricing.html` → `src/pages/Pricing.jsx` | Starter, Growth and Enterprise, a comparison table and pricing questions |
 | How it works and signup | `how-it-works.html` → `src/pages/HowItWorks.jsx` | The six guest steps and the signup form |
+
+## Search pages and SEO
+
+Eight pages are written for what restaurants search for: `/qr-code-menu`, `/restaurant-billing-software`, `/kitchen-display-system`, `/restaurant-inventory-software`, `/restaurant-management-software`, `/table-management-software`, `/restaurant-staff-management` and `/cafe-software`. They share one layout (`src/pages/Solution.jsx`) and their words live in `src/data/solutions.js`. Every claim on them is a feature MyBawarchi has today.
+
+To add one: add an entry to `src/data/solutions.js`, then run `node scripts/solution-pages.mjs`. It writes the page's HTML (the pricing page's head with this page's title, description, address and schema) and its browser entry. The build, nginx and the sitemap pick it up by themselves.
+
+- **Sitemap:** `npm run build` writes `dist/sitemap.xml` with every page and the build's date (`scripts/prerender.mjs`). There is no hand-written sitemap.
+- **Schema:** each HTML head holds the Organization and SoftwareApplication (with the feature list and the monthly price); inner pages add a BreadcrumbList. FAQ schema is drawn from the same list as the questions on the page (Pricing and the search pages).
+- **Listings and backlinks:** ready-to-paste text for software directories is in `../seo/backlink-listing-kit.md`.
 
 ## Run it
 

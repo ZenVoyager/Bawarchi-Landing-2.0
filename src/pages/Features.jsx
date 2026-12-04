@@ -9,8 +9,18 @@ import { Screen, PhoneShot } from '../components/Shot.jsx';
         footer-dark, dark-band, pill, initial); no new effect (the collage is the hero's picture)
   moment: pinned-chapters in #guests (two screens live)
   sections: hero · guests (pinned-chapters, 3 features) · floor (three cards, 3 features) ·
-            office (dark band, tabs-tour, 3 features) · close
+            more-features (six text cards) · office (dark band, tabs-tour, 3 features) · close
 */
+// Parts of MyBawarchi with no screenshot on this page yet: each card links to the page about it.
+const MORE = [
+  { t: 'Kitchen display', p: 'Open a link on a kitchen TV or tablet and orders appear by themselves. Split them by station, and mark each dish ready.', href: '/kitchen-display-system', link: 'See the kitchen display' },
+  { t: 'Billing with GST', p: 'Every bill shows GST. Mark it paid by cash, UPI or card and print the receipt from any device.', href: '/restaurant-billing-software', link: 'See billing' },
+  { t: 'Parcels and token numbers', p: 'Take takeaway orders with or without a table. Each gets a token number, with an optional packing charge.', href: '/cafe-software', link: 'See parcels and tokens' },
+  { t: 'Staff logins and roles', p: 'Give waiters and cashiers their own logins, choose what each role can open and do, and see who took each order.', href: '/restaurant-staff-management', link: 'See staff roles' },
+  { t: 'Activity log', p: 'Turn it on for any staff member and see who accepted, served or billed an order, to the second.', href: '/restaurant-staff-management', link: 'See the activity log' },
+  { t: 'Menus by time of day', p: 'Group dishes into sections with their own hours, so guests see breakfast in the morning and dinner at night.', href: '/qr-code-menu', link: 'See the QR menu' },
+];
+
 export default function Features() {
   return (
     <Page current="features">
@@ -19,12 +29,12 @@ export default function Features() {
         <div className="wrap"><div className="hero-text grid hero__grid">
           <div className="span-3">
             <h1 id="hero-h">Restaurant features from table to office</h1>
-            <p className="hero__lead">Nine parts of one system: QR ordering, orders, tables, menus, stock, guests, coupons and sales. <span>Every feature in one plan, <PlanPrice />.</span></p>
+            <p className="hero__lead">Twelve parts of one system: QR ordering, parcels, orders, tables, the kitchen screen, billing, menus, stock, staff, guests, coupons and sales. <span>Every feature in one plan, <PlanPrice />.</span></p>
           </div>
           <div className="ly-collage span-6 start-4">
             <div className="ly-collage__set is-on">
-              <div className="ly-piece ly-piece--bare" style={{ left: '8%', top: '2%', width: '39%' }}><PhoneShot alt="MyBawarchi's screens: the guest's phone menu beside their order; then the stock and the revenue chart; then a coupon at checkout and the guest's profile" name="ph-home" className="bw-phone--fluid" sizes="240px" /></div>
-              <div className="ly-piece ly-piece--bare" style={{ left: '53%', top: '10%', width: '39%' }}><PhoneShot name="ph-order" className="bw-phone--fluid" sizes="240px" alt="The guest's order on their phone: three dishes with their prices and quantities, and the total of ₹260" /></div>
+              <div className="ly-piece ly-piece--bare" style={{ left: '8%', top: '2%', width: '39%' }}><PhoneShot alt="MyBawarchi's screens: the guest's phone menu beside their order; then the stock and the revenue chart; then a coupon at checkout and the guest's profile" name="ph-home" className="bw-phone--fluid" sizes="240px" eager /></div>
+              <div className="ly-piece ly-piece--bare" style={{ left: '53%', top: '10%', width: '39%' }}><PhoneShot name="ph-order" className="bw-phone--fluid" sizes="240px" eager alt="The guest's order on their phone: three dishes with their prices and quantities, and the total of ₹260" /></div>
             </div>
             <div className="ly-collage__set" aria-hidden="true">
               <div className="ly-piece" style={{ left: '4%', top: '6%', width: '50%' }}><Screen name="dash-inventory" sizes="340px" alt="The dashboard's stock card: tomatoes in stock, paneer low with 3 kg left and garam masala out of stock" /></div>
@@ -98,14 +108,32 @@ export default function Features() {
               </div>
             </article>
             <article className="card card--row card--open span-4 m-nolift">
-              <h3>QR code management</h3>
-              <p>One code for each table, ready to print. Move a table and its code follows.</p>
+              <h3>QR codes and posters</h3>
+              <p>One code for each table. Print it as a poster in six colours, or put it on your own design.</p>
               <div className="panel">
                 <div className="stage stage--fade-br"><div className="at-corner wide" style={{ '--ax': '28px', '--ay': '28px', '--w': '640px' }}>
                   <Screen alt="The tables page: 36 tables, 412 scans this week, and each table's QR code with its scans and orders" name="tables-list" sizes="640px" />
                 </div></div>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      {/* the kitchen, the counter and the team: text cards, each linking to its own page */}
+      <section className="section solution" id="more-features" aria-labelledby="more-features-h">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="more-features-h">The kitchen, the counter and your team. <span className="muted">Included in the same plan.</span></h2>
+          </div>
+          <div className="grid solution__cards">
+            {MORE.map((m) => (
+              <article className="card span-4" key={m.t}>
+                <h3>{m.t}</h3>
+                <p>{m.p}</p>
+                <a className="link" href={m.href}>{m.link}</a>
+              </article>
+            ))}
           </div>
         </div>
       </section>

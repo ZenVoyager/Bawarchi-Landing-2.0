@@ -13,6 +13,7 @@ import { usePlan, formatPrice, perLabel } from '../components/Plan.jsx';
 // The pricing questions. One list feeds both the page and the FAQPage
 // schema Google reads, so the two can never say different things.
 const pricingFaq = ({ planName, price, per }) => [
+  { q: 'What does the plan include?', a: `Everything: QR ordering at the table, parcel and counter orders with tokens, billing with GST, order and table management, the kitchen display, QR posters to print, menus, stock with recipes, staff logins and roles, coupons and sales reports. ${planName} has no add-ons.` },
   { q: 'Is GST included in the price?', a: 'No. GST is added to each invoice.' },
   { q: 'Are there other plans?', a: `No. Every restaurant gets ${planName} with every feature, so there is nothing to compare or upgrade later.` },
   { q: 'I run several outlets. What do I pay?', a: `${price} ${per} for each outlet. Email us and we will set them up together.` },

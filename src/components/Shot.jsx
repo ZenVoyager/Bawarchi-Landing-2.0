@@ -33,10 +33,11 @@ export function Screen({ name, className = '', sizes, eager }) {
 }
 
 // A screen from the guest's phone, in a phone.
-export function PhoneShot({ name, className = '', sizes = '270px' }) {
+// eager: the phone is in the first screen of the page (it loads at once, not after the page's scripts).
+export function PhoneShot({ name, className = '', sizes = '270px', eager = false }) {
   return (
     <div className={'ui bw-phone shot-phone ' + className} aria-hidden="true">
-      <div className="bw-phone__screen"><Shot name={name} sizes={sizes} /></div>
+      <div className="bw-phone__screen"><Shot name={name} sizes={sizes} eager={eager} /></div>
     </div>
   );
 }

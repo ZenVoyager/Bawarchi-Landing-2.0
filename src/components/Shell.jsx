@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { BRAND, MAIN_ACTION, SIGNUP_HREF, SIGNIN_ACTION, SIGNIN_HREF, NAV, FEATURE_GROUPS, CONTACT_MAILTO, SOCIALS } from '../data/site.js';
 import { PlanPrice, PlanName } from './Plan.jsx';
+import { SOLUTIONS } from '../data/solutions.js';
 import { Arrow } from './Arrow.jsx';
 import { Screen } from './Shot.jsx';
 
@@ -20,7 +21,7 @@ export function Logo() {
   );
 }
 
-// nav-mega (dealt): the Features word opens the full-width panel with the nine features in
+// nav-mega (dealt): the Features word opens the full-width panel with the twelve features in
 // three columns and one menu card; the other words are plain links to their pages.
 export function Nav({ current, actionHref = SIGNUP_HREF }) {
   return (
@@ -39,7 +40,7 @@ export function Nav({ current, actionHref = SIGNUP_HREF }) {
                   <div className="menu-col span-3" key={g.id}>
                     <p className="t-label">{g.label}</p>
                     {g.items.map((it) => (
-                      <a href={`/features#${g.id}`} key={it.name}>
+                      <a href={it.href} key={it.name}>
                         {it.name}
                         <span>{it.line}</span>
                       </a>
@@ -107,17 +108,16 @@ export function Closing({ heading = 'Put your menu on every table', line, action
               </ul>
             </div>
             <div className="span-2 footer__col">
-              <h3>Ordering</h3>
+              <h3>Software</h3>
               <ul>
-                <li><a href="/how-it-works#steps">The six steps</a></li>
-                <li><a href="/contact">Contact us</a></li>
+                {SOLUTIONS.map((s) => <li key={s.slug}><a href={`/${s.slug}`}>{s.nav}</a></li>)}
+                <li><a href="/how-it-works#steps">How QR ordering works</a></li>
               </ul>
             </div>
             <div className="span-2 footer__col">
               <h3>Pricing</h3>
               <ul>
                 <li><a href="/pricing#plans">Plans</a></li>
-                <li><a href="/pricing#compare">Plan comparison</a></li>
                 <li><a href="/pricing#questions">Questions</a></li>
               </ul>
             </div>

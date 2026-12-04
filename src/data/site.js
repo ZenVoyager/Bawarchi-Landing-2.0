@@ -49,33 +49,37 @@ export const NAV = [
   { key: 'contact', label: 'Contact', href: '/contact' },
 ];
 
-// The nine features, grouped the way the Features page shows them.
+// The twelve features, grouped the way the Features page shows them. href: the page that tells
+// the most about it (a search page from src/data/solutions.js where there is one).
 export const FEATURE_GROUPS = [
   {
     id: 'guests',
     label: 'For guests',
     items: [
-      { name: 'Guest QR ordering', line: 'Order from the table' },
-      { name: 'Customer profiles', line: 'Visits and usual orders' },
-      { name: 'Coupons and favourites', line: 'Offers guests come back for' },
+      { name: 'Guest QR ordering', line: 'Order from the table', href: '/qr-code-menu' },
+      { name: 'Parcels and tokens', line: 'Takeaway with a token number', href: '/cafe-software' },
+      { name: 'Customer profiles', line: 'Visits and usual orders', href: '/features#guests' },
+      { name: 'Coupons and favourites', line: 'Offers guests come back for', href: '/features#guests' },
     ],
   },
   {
     id: 'floor',
     label: 'For the floor',
     items: [
-      { name: 'Order management', line: 'Every order, one screen' },
-      { name: 'Table management', line: 'Who sits where, who waits' },
-      { name: 'QR code management', line: 'One code for each table' },
+      { name: 'Order management', line: 'Every order, one screen', href: '/features#floor' },
+      { name: 'Table management', line: 'Who sits where, who waits', href: '/table-management-software' },
+      { name: 'Kitchen display', line: 'Orders on a kitchen TV', href: '/kitchen-display-system' },
+      { name: 'QR codes and posters', line: 'A printable code per table', href: '/qr-code-menu' },
     ],
   },
   {
     id: 'office',
     label: 'For the office',
     items: [
-      { name: 'Menu management', line: 'Prices and dishes in seconds' },
-      { name: 'Inventory management', line: 'Stock that counts itself' },
-      { name: 'Analytics dashboard', line: 'Sales by hour and dish' },
+      { name: 'Billing with GST', line: 'Cash, UPI, card and receipts', href: '/restaurant-billing-software' },
+      { name: 'Menu management', line: 'Prices and dishes in seconds', href: '/features#office' },
+      { name: 'Inventory management', line: 'Stock that counts itself', href: '/restaurant-inventory-software' },
+      { name: 'Staff roles', line: 'Who can do what, and when', href: '/restaurant-staff-management' },
     ],
   },
 ];
