@@ -13,6 +13,8 @@ const SRC = path.join(root, 'UI Designs Screenshots');
 const OUT = path.join(root, 'public', 'shots');
 const A = 'Admin - Project Bawarchi/';
 const C = 'Customer - Project Bawarchi/';
+// Screens captured from the running admin app (2x, 1200 or 1440 px wide), for features with no design export.
+const L = 'Admin - Live App/';
 
 // crop: [left, top, width, height] in the source's pixels; omitted = the whole image.
 // The admin screens are 5120 wide; their content area (right of the sidebar) starts at about x 990.
@@ -34,6 +36,10 @@ const SHOTS = {
   inventory:        { src: A + 'Inventory Management.png', crop: [930, 290, 4120, 3600], widths: [700, 1100] },
   menu:             { src: A + 'Menu Management - v2.png', crop: [930, 290, 4120, 3800], widths: [700, 1100] },
   'add-dish':       { src: A + 'Menu Management - Adding new Dish - Basic Details.png', crop: [930, 0, 4190, 3328], widths: [700, 1100] },
+  // admin app, captured live (sidebar cropped off where there is one)
+  kds:              { src: L + 'Kitchen Display.png', widths: [700, 1200] },
+  'staff-roles':    { src: L + 'Manage Roles.png', crop: [530, 0, 2350, 1800], widths: [700, 1200] },
+  'counter-parcel': { src: L + 'Waiter Screen - Parcel Order.png', crop: [530, 0, 2350, 1800], widths: [700, 1200] },
   // guest's phone, whole screens
   'ph-home':        { src: C + 'Final - Home Page.png', crop: PHONE, widths: [600] },
   'ph-menu':        { src: C + 'Main Menu.png', crop: PHONE, widths: [600] },

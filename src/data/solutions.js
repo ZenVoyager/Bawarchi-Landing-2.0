@@ -10,8 +10,8 @@ export const SOLUTIONS = [
     description: 'A QR code menu on every table: guests scan with their phone camera, see dishes with photos, prices and veg marks, and order without an app. From ₹299 a month.',
     h1: 'QR code menu for restaurants',
     lead: 'A digital menu card on every table: guests scan the QR code with their phone camera, read your menu with photos, prices and veg marks, and send the order to your kitchen. Scan and order, no app to download.',
-    shot: 'orders',
-    shotAlt: "MyBawarchi's order screen with each table's QR order",
+    shot: 'table-qr',
+    shotAlt: "A table's QR code made in MyBawarchi, ready to print and put on the table",
     phone: 'ph-menu',
     benefitsTitle: 'What a MyBawarchi QR menu does',
     benefits: [
@@ -77,8 +77,8 @@ export const SOLUTIONS = [
     description: 'Show live orders on a kitchen TV or tablet with a link, no login needed. Split orders by station, mark dishes ready and see which tables are waiting longest.',
     h1: 'A kitchen display system on any TV or tablet',
     lead: 'Open one link on a kitchen TV or tablet and new orders appear by themselves. Cooks mark dishes ready, and the floor sees it at once. No printer, no paper tickets.',
-    shot: 'orders',
-    shotAlt: 'Orders moving from new to preparing, ready and served',
+    shot: 'kds',
+    shotAlt: 'The kitchen display: each table and parcel as a ticket with its dishes, a timer, notes such as less spicy, and an Order ready button',
     benefitsTitle: 'What the kitchen screen does',
     benefits: [
       { t: 'Opens from a link', p: 'Create a kitchen link and open it on any screen with a browser. It doesn’t need your login and can only see orders.' },
@@ -206,8 +206,8 @@ export const SOLUTIONS = [
     description: 'Give waiters, cashiers and managers their own logins. Choose what each role can open and do, see every order a waiter took, and keep an activity log with times.',
     h1: 'Staff logins and roles for your restaurant',
     lead: 'Give every waiter, cashier and manager their own login. Decide what each role can open and do, and see who took which order, when.',
-    shot: 'orders-list',
-    shotAlt: 'The order list a waiter sees: only the tables they took orders for',
+    shot: 'staff-roles',
+    shotAlt: 'Manage Roles: Manager, Waiter, Cashier and Chef roles with what each can open, and each staff member with their role, orders and activity log',
     benefitsTitle: 'Control without watching over shoulders',
     benefits: [
       { t: 'A login for each person', p: 'Staff log in on the same page as you, with their own email and password. Switch a login off the day someone leaves.' },
@@ -238,8 +238,8 @@ export const SOLUTIONS = [
     description: 'Software for cafes, food courts and quick-service counters: guests order from a QR code, get a token number, and you take parcels and counter orders on one screen.',
     h1: 'Software for cafes, food courts and counters',
     lead: 'Guests order from the QR code on the counter or table and get a token number. Take parcels and walk-in orders on the same screen, and call tokens as food is ready.',
-    shot: 'orders',
-    shotAlt: 'Orders on one screen, from new to preparing, ready and served',
+    shot: 'counter-parcel',
+    shotAlt: 'The waiter screen taking a parcel order at the counter: dishes by category, and the order total at the bottom',
     phone: 'ph-order',
     benefitsTitle: 'Built for quick service',
     benefits: [
